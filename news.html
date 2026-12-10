@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dr. Krasikova</title>
+
+  <!-- MapLibre CSS -->
+  <link
+    href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css"
+    rel="stylesheet"
+  >
+
+  <!-- Website CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.filters {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: end;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+input, select, button {
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    background: #793497;
+    color: white;
+    border: none;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: #eee;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.tag.active {
+    background: #793497;
+    color: white;
+}
+
+.news-item {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 22px;
+}
+
+.news-item figure {
+    width: 100%;
+    height: 100px;
+    margin: 0;
+    background-color: white;
+/*     display: flex; */
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+
+}
+
+
+.news-item figure img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+
+.news-item figcaption {
+    font-size: 12px;
+    color: #777;
+    margin-top: 6px;
+    line-height: 1.4;
+}
+
+.category {
+    color: #3867d6;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.news-item h2 {
+    margin: 8px 0;
+    font-size: 20px;
+}
+
+.news-item h2 a {
+    color: #222;
+    text-decoration: none;
+}
+
+.news-item h2 a:hover {
+    color: #3867d6;
+}
+
+.meta {
+    color: #777;
+    font-size: 13px;
+}
+
+.news-item p {
+    line-height: 1.5;
+    grid-template-columns: 280px 1fr;
+}
+
+
+.read-more {
+    color: #3867d6;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    color: #777;
+    background: white;
+    border-radius: 10px;
+}
+
+.page-info {
+    text-align: center;
+    color: #666;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.pagination button.active {
+    background: #3867d6;
+}
+
+@media (max-width: 650px) {
+    body { padding: 15px; }
+
+    .news-item {
+        grid-template-columns: 1fr;
+    }
+
+    .news-item figure img {
+        height: 210px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+  <!-- =====================================
+       Header
+  ====================================== -->
+
+  <header>
+    <h1>Mariia Krasikova</h1>
+    <div class="language-switch">
+        <a href="publications.html" class="active_lang">English</a>
+        <span>|</span>
+        <a href="publications-ru.html">Русский</a>
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="news.html">News</a>
+        <a href="publications.html">Publications</a>
+        <a href="cv.html">CV</a>
+    </nav>
+
+    </header>
+
+
+<div class="container">
+
+<h2 class="section-title">
+    News
+  </h2>
+
+<div class="filters">
+
+    <div class="field">
+        <label for="dateFrom">From date</label>
+        <input type="date" id="dateFrom">
+    </div>
+
+    <div class="field">
+        <label for="dateTo">To date</label>
+        <input type="date" id="dateTo">
+    </div>
+
+    <div class="field">
+        <label for="search">Search</label>
+        <input type="text" id="search" placeholder="Search news...">
+    </div>
+
+    <div class="field">
+        <label for="sort">Sort by</label>
+        <select id="sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="pageSize">News per page</label>
+        <select id="pageSize">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+        </select>
+    </div>
+
+    <button id="resetButton">Reset</button>
+
+    <div class="field" style="width:100%">
+        <label>Tags</label>
+        <div class="tags" id="tags">
+            <span class="tag active" data-tag="all">All</span>
+            <span class="tag" data-tag="Papers">Papers</span>
+        </div>
+    </div>
+
+</div>
+
+<div id="news"></div>
+
+<div class="page-info" id="pageInfo"></div>
+<div class="pagination" id="pagination"></div>
+
+</div>
+
+<script>
+
+let articles = [];
+let selectedTags = [];
+let currentPage = 1;
+
+const newsContainer = document.getElementById("news");
+const pagination = document.getElementById("pagination");
+const pageInfo = document.getElementById("pageInfo");
+
+// Load news from JSON
+async function loadNews() {
+    try {
+        const response = await fetch("data/news.json");
+
+        if (!response.ok) {
+            throw new Error("Could not load news.json");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid news data format");
+        }
+
+        articles = data;
+        renderNews();
+
+    } catch (error) {
+        console.error(error);
+        newsContainer.textContent =
+            "Error loading news. Please check news.json and your web server.";
+    }
+}
+
+// Render news
+function renderNews() {
+
+    const from = document.getElementById("dateFrom").value;
+    const to = document.getElementById("dateTo").value;
+    const search = document.getElementById("search").value.toLowerCase();
+    const sort = document.getElementById("sort").value;
+    const pageSize = Number(document.getElementById("pageSize").value);
+
+    let filtered = articles.filter(article => {
+
+        const matchesDate =
+            (!from || article.date >= from) &&
+            (!to || article.date <= to);
+
+        const matchesTag =
+            selectedTags.length === 0 ||
+            (Array.isArray(article.tags) &&
+             article.tags.some(tag => selectedTags.includes(tag)));
+
+        const matchesSearch = [
+            article.title,
+            article.summary,
+            ...(article.tags || [])
+        ].join(" ").toLowerCase().includes(search);
+
+        return matchesDate && matchesTag && matchesSearch;
+    });
+
+    filtered.sort((a, b) =>
+        sort === "newest"
+            ? b.date.localeCompare(a.date)
+            : a.date.localeCompare(b.date)
+    );
+
+    const total = filtered.length;
+    const totalPages = Math.ceil(total / pageSize);
+
+    currentPage = Math.min(currentPage, Math.max(1, totalPages));
+
+    const start = (currentPage - 1) * pageSize;
+    const paginated = filtered.slice(start, start + pageSize);
+
+    newsContainer.innerHTML = "";
+
+    if (paginated.length === 0) {
+        newsContainer.textContent = "No news found.";
+    }
+
+    paginated.forEach(article => {
+
+        const item = document.createElement("article");
+        item.className = "news-item";
+
+        // Figure
+        const figure = document.createElement("figure");
+
+        const img = document.createElement("img");
+        img.src = article.image || "images/placeholder.jpg";
+        img.alt = article.imageAlt || article.title;
+        img.loading = "lazy";
+
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = "images/placeholder.jpg";
+        };
+
+        const caption = document.createElement("figcaption");
+        caption.textContent = article.imageCaption || "News image";
+
+        figure.append(img, caption);
+
+        // Article content
+        const content = document.createElement("div");
+
+        const category = document.createElement("div");
+        category.className = "category";
+        category.textContent = (article.tags || []).join(" · ");
+
+        const heading = document.createElement("h2");
+
+        const headline = document.createElement("a");
+        headline.textContent = article.title;
+
+        if (article.url) {
+            headline.href = article.url;
+            headline.target = "_blank";
+            headline.rel = "noopener noreferrer";
+        } else {
+            headline.removeAttribute("href");
+        }
+
+        heading.appendChild(headline);
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = `${article.date}`;
+
+        const summary = document.createElement("p");
+        summary.innerHTML = article.summary || "";
+
+        content.append(category, heading, meta, summary);
+
+        if (article.url) {
+            const link = document.createElement("a");
+            link.className = "read-more";
+            link.href = article.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Read original article →";
+            content.appendChild(link);
+        }
+
+        item.append(figure, content);
+        newsContainer.appendChild(item);
+    });
+
+    pageInfo.textContent = total
+        ? `Showing ${start + 1}-${Math.min(start + pageSize, total)} of ${total} news articles`
+        : "0 news articles";
+
+    renderPagination(totalPages);
+}
+
+// Pagination
+function renderPagination(totalPages) {
+
+    pagination.innerHTML = "";
+
+    if (totalPages <= 1) return;
+
+    const prev = document.createElement("button");
+    prev.textContent = "← Previous";
+    prev.disabled = currentPage === 1;
+    prev.onclick = () => changePage(currentPage - 1);
+
+    pagination.appendChild(prev);
+
+    for (let i = 1; i <= totalPages; i++) {
+
+        const button = document.createElement("button");
+        button.textContent = i;
+        button.className = i === currentPage ? "active" : "";
+
+        button.onclick = () => changePage(i);
+
+        pagination.appendChild(button);
+    }
+
+    const next = document.createElement("button");
+    next.textContent = "Next →";
+    next.disabled = currentPage === totalPages;
+    next.onclick = () => changePage(currentPage + 1);
+
+    pagination.appendChild(next);
+}
+
+function changePage(page) {
+    currentPage = page;
+    renderNews();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Tag selection
+document.querySelectorAll(".tag").forEach(tag => {
+
+    tag.addEventListener("click", () => {
+
+        const value = tag.dataset.tag;
+
+        if (value === "all") {
+            selectedTags = [];
+        } else {
+            selectedTags = selectedTags.includes(value)
+                ? selectedTags.filter(t => t !== value)
+                : [...selectedTags, value];
+        }
+
+        currentPage = 1;
+        updateTags();
+        renderNews();
+    });
+});
+
+function updateTags() {
+
+    document.querySelectorAll(".tag").forEach(tag => {
+
+        const value = tag.dataset.tag;
+
+        tag.classList.toggle(
+            "active",
+            value === "all"
+                ? selectedTags.length === 0
+                : selectedTags.includes(value)
+        );
+    });
+}
+
+// Filters
+["dateFrom", "dateTo", "search", "sort"].forEach(id => {
+
+    document.getElementById(id).addEventListener(
+        id === "search" ? "input" : "change",
+        () => {
+            currentPage = 1;
+            renderNews();
+        }
+    );
+});
+
+// Page size
+document.getElementById("pageSize").addEventListener("change", () => {
+    currentPage = 1;
+    renderNews();
+});
+
+// Reset filters
+document.getElementById("resetButton").addEventListener("click", () => {
+
+    document.getElementById("dateFrom").value = "";
+    document.getElementById("dateTo").value = "";
+    document.getElementById("search").value = "";
+    document.getElementById("sort").value = "newest";
+    document.getElementById("pageSize").value = "10";
+
+    selectedTags = [];
+    currentPage = 1;
+
+    updateTags();
+    renderNews();
+});
+
+// Initial load
+loadNews();
+
+</script>
+
+</body>
+</html>

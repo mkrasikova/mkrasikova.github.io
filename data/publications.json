@@ -128,10 +128,29 @@
       "country": "Russia",
       "lat": 56.01460701768099,
       "lon": 92.88343956680625
+    },
+    {
+      "id": "MiningUni",
+      "name": "Empress Catherine II Saint Petersburg Mining University",
+      "city": "Saint Petersburg",
+      "country": "Russia",
+      "lat": 59.93058846971317,
+      "lon": 30.26771274044343
     }
   ],
 
   "publications": [
+    {
+      "title": "Experimental Evaluation of the Pulse Vibroacoustic Method for the Localization of Buried Non-Metallic Pipelines",
+      "year": 2026,
+      "authors": ["Sleptsov, A.", "Krasikova, M.", "Afanasev, I.", "Gorelik, G.", "Pshenin, V."],
+      "journal": "Eng",
+      "volume": "7",
+      "issue": "12",
+      "pages": "715",
+      "doi": "10.3390/eng7120715",
+      "universities": ["MiningUni", "Devolm"]
+    },
     {
       "title": "Applicability of Radiowave Anechoic Chambers for Acoustic Free-Field Measurements on the Example of the Chamber at ITMO University",
       "year": 2026,
@@ -246,7 +265,7 @@
       "issue": "5",
       "pages": "542-547",
       "doi": "10.1134/S1063771020050012",
-      "universities": ["ITMO", "NMRC", "MSU"]
+      "universities": ["MSU", "NMRC", "ITMO"]
     }
   ]
 }

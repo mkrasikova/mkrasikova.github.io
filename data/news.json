@@ -1,0 +1,17 @@
+
+[
+  {
+    "id": 1,
+    "title": "New paper published!",
+    "date": "2026-12-10",
+    "tags": ["Papers"],
+    "summary": "Our new paper, titled \"<strong>Experimental Evaluation of the Pulse Vibroacoustic Method for the Localization of Buried Non-Metallic Pipelines</strong>,\" has been published in <i>Eng</i>! <br><br>  In this work, we test several vibroacoustic approaches for locating buried polyethylene pipes and demonstrate that generating a shock wave can significantly improve the operational range and accuracy of vibroacoustic methods.",
+    "url": "https://doi.org/10.3390/eng7120715",
+    "image": "images/eng-logo.webp",
+    "imageAlt": "Logo of Eng journal.",
+    "imageCaption": "Logo of Eng journal."
+  }
+]
+
+
+
