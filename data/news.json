@@ -10,6 +10,17 @@
     "image": "images/eng-logo.webp",
     "imageAlt": "Logo of Eng journal.",
     "imageCaption": "Logo of Eng journal."
+  },
+  {
+    "id": 2,
+    "title": "New paper published!",
+    "date": "2026-12-16",
+    "tags": ["Papers"],
+    "summary": "We have investigated acoustic properties of radio-wave anechoic chamber of ITMO University and demonstrated that for a limited set of conditions it can be utilized as an acoustic anechoic chamber! Check the paper titled \"<strong>Applicability of Radiowave Anechoic Chambers for Acoustic Free-Field Measurements: Case Study</strong>,\" published in <i>Acoustical Physics</i>!",
+    "url": "https://doi.org/10.1134/S1063771026601160",
+    "image": "images/acoust_physics-logo.webp",
+    "imageAlt": "Logo of Acoustical Physics journal.",
+    "imageCaption": "Logo of Acoustical Physics journal."
   }
 ]
 

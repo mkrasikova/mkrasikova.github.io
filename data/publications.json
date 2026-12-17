@@ -152,12 +152,13 @@
       "universities": ["MiningUni", "Devolm"]
     },
     {
-      "title": "Applicability of Radiowave Anechoic Chambers for Acoustic Free-Field Measurements on the Example of the Chamber at ITMO University",
+      "title": "Applicability of Radiowave Anechoic Chambers for Acoustic Free-Field Measurements: Case Study",
       "year": 2026,
       "authors": ["Bikmukhametov, F.", "Razrezova, K.", "Smolnitsky, R.", "Shchelokov, Y.", "Kanev, N.", "Krasikova, M."],
-      "journal": "arXiv preprint",
-      "volume": "arXiv:2603.16556",
-      "doi": "10.48550/arXiv.2603.16556",
+      "journal": "Acoustical Physics",
+      "volume": "72",
+      "pages": "735-743",
+      "doi": "10.1134/S1063771026601160",
       "universities": ["ITMO", "Devolm", "NIISF", "SoundGuard", "MGSU"]
     },
     {
